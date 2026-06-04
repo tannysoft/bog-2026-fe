@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* =========================================================================
+   BOG · Thai PBS — Design system "Slate & Ember"
+   Cool slate + white surfaces · Thai PBS ember (#ff5100) accent
+   Heading: DB Heavent · Body: Google Sans
+   ========================================================================= */
+
+@theme {
+  /* Surfaces */
+  --color-paper: #ffffff;
+  --color-surface: #f5f7fa;
+  --color-surface-2: #eceff4;
+  --color-line: #e1e6ee;
+  --color-line-strong: #cdd5e0;
+
+  /* Ink / slate scale */
+  --color-ink: #0b1018;
+  --color-ink-2: #121a26;
+  --color-ink-3: #1b2738;
+  --color-slate: #3a4658;
+  --color-muted: #5d6b80;
+  --color-faint: #8b97a8;
+
+  /* Ember — Thai PBS CI */
+  --color-ember: #ff5100;
+  --color-ember-deep: #d23f00;
+  --color-ember-soft: #ff8a52;
+  --color-ember-tint: #fff1ea;
+
+  /* Fonts */
+  --font-heading: var(--font-heading), "DB Heavent", system-ui, sans-serif;
+  --font-body: "Google Sans", "Google Sans Text", system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius: 0.75rem;
+
+  /* Easing */
+  --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: #fff;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.02;
+  }
+}
+
+/* ---------- Display type scale (DB Heavent runs small; scale up) ---------- */
+@layer components {
+  .font-heading { font-family: var(--font-heading); }
+
+  .display-1 { font-family: var(--font-heading); font-weight: 900; font-size: clamp(3.2rem, 7vw, 6.2rem); line-height: 0.94; }
+  .display-2 { font-family: var(--font-heading); font-weight: 800; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.0; }
+  .display-3 { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.02; }
+
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-ember-deep);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7em;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 2px;
+    background: var(--color-ember);
+    display: inline-block;
+  }
+  .eyebrow-plain::before { display: none; }
+
+  /* Grain overlay for dark blocks */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  }
+
+  .link-underline {
+    background-image: linear-gradient(var(--color-ember), var(--color-ember));
+    background-size: 0% 2px;
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    transition: background-size 0.35s var(--ease-out-quint);
+  }
+  .link-underline:hover { background-size: 100% 2px; }
+}
+
+/* ---------- Reveal on scroll (IntersectionObserver adds .in) ---------- */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s var(--ease-out-quint), transform 0.8s var(--ease-out-quint);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal-d1 { transition-delay: 0.08s; }
+  .reveal-d2 { transition-delay: 0.16s; }
+  .reveal-d3 { transition-delay: 0.24s; }
+  .reveal-d4 { transition-delay: 0.32s; }
+
+  .marquee { animation: marquee 34s linear infinite; }
+  .marquee:hover { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(255, 81, 0, 0.6); }
+    70% { box-shadow: 0 0 0 11px rgba(255, 81, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 81, 0, 0); }
+  }
+  .pulse-ring { animation: pulse-ring 2s infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee, .pulse-ring { animation: none; }
+  html { scroll-behavior: auto; }
+}
